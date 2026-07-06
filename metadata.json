@@ -1,0 +1,6 @@
+{
+  "name": "Petani Sayuran07",
+  "description": "Aplikasi pengelola keuangan pertanian modern untuk melacak modal, pengeluaran, pendapatan, data lahan, musim tanam, dan jadwal kalender tani.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}
