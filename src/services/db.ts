@@ -43,207 +43,13 @@ const DUMMY_USERS: UserProfile[] = [
   }
 ];
 
-const DUMMY_LAHAN: Lahan[] = [
-  {
-    id: 'lahan-1',
-    nama: 'Lahan Kidul',
-    luas: 1.5,
-    lokasi: 'Sleman, Yogyakarta',
-    jenisTanaman: 'Padi Pandan Wangi',
-    status: 'Aktif',
-    fotoUrl: 'https://images.unsplash.com/photo-1530595467537-0b5996c41f2d?w=600'
-  },
-  {
-    id: 'lahan-2',
-    nama: 'Lahan Lor',
-    luas: 0.8,
-    lokasi: 'Sleman, Yogyakarta',
-    jenisTanaman: 'Jagung Hibrida',
-    status: 'Aktif',
-    fotoUrl: 'https://images.unsplash.com/photo-1530973427-4622744c6685?w=600'
-  },
-  {
-    id: 'lahan-3',
-    nama: 'Sawah Kulon',
-    luas: 2.0,
-    lokasi: 'Bantul, Yogyakarta',
-    jenisTanaman: 'Semangka Merah',
-    status: 'Persiapan',
-    fotoUrl: 'https://images.unsplash.com/photo-1536882240095-0379873feb4e?w=600'
-  }
-];
+const DUMMY_LAHAN: Lahan[] = [];
 
-const DUMMY_MUSIM_TANAM: MusimTanam[] = [
-  {
-    id: 'mt-1',
-    komoditas: 'Padi Pandan Wangi',
-    tanggalTanam: '2026-01-15',
-    estimasiPanen: '2026-05-15',
-    statusTanaman: 'Selesai',
-    catatan: 'Musim tanam utama dengan hasil panen memuaskan, kualitas bulir sangat baik.',
-    lahanId: 'lahan-1'
-  },
-  {
-    id: 'mt-2',
-    komoditas: 'Jagung Hibrida',
-    tanggalTanam: '2026-05-20',
-    estimasiPanen: '2026-09-10',
-    statusTanaman: 'Pertumbuhan',
-    catatan: 'Pertumbuhan baik, pemupukan fase vegetatif sudah selesai dilakukan.',
-    lahanId: 'lahan-2'
-  },
-  {
-    id: 'mt-3',
-    komoditas: 'Semangka Merah',
-    tanggalTanam: '2026-06-25',
-    estimasiPanen: '2026-09-15',
-    statusTanaman: 'Penyemaian',
-    catatan: 'Tahap penyemaian benih unggul di bedengan pembibitan sawah kulon.',
-    lahanId: 'lahan-3'
-  }
-];
+const DUMMY_MUSIM_TANAM: MusimTanam[] = [];
 
-const DUMMY_TRANSAKSI: Transaksi[] = [
-  // Pengeluaran Musim 1 (Padi)
-  {
-    id: 'tx-1',
-    tipe: 'pengeluaran',
-    tanggal: '2026-01-16',
-    nominal: 1500000,
-    keterangan: 'Pembelian bibit padi unggul Pandan Wangi 30 kg',
-    buktiUrl: 'https://images.unsplash.com/photo-1554415707-6e8cfc93fe23?w=400',
-    kategori: 'Bibit'
-  },
-  {
-    id: 'tx-2',
-    tipe: 'pengeluaran',
-    tanggal: '2026-02-05',
-    nominal: 2400000,
-    keterangan: 'Pembelian Pupuk Urea dan NPK Phonska',
-    buktiUrl: 'https://images.unsplash.com/photo-1554415707-6e8cfc93fe23?w=400',
-    kategori: 'Pupuk'
-  },
-  {
-    id: 'tx-3',
-    tipe: 'pengeluaran',
-    tanggal: '2026-02-15',
-    nominal: 1800000,
-    keterangan: 'Upah tenaga kerja penanaman padi Lahan Kidul',
-    buktiUrl: 'https://images.unsplash.com/photo-1554415707-6e8cfc93fe23?w=400',
-    kategori: 'Tenaga Kerja'
-  },
-  {
-    id: 'tx-4',
-    tipe: 'pengeluaran',
-    tanggal: '2026-03-10',
-    nominal: 950000,
-    keterangan: 'Pembelian Pestisida organik penanggulangan wereng',
-    buktiUrl: 'https://images.unsplash.com/photo-1554415707-6e8cfc93fe23?w=400',
-    kategori: 'Pestisida'
-  },
-  {
-    id: 'tx-5',
-    tipe: 'pengeluaran',
-    tanggal: '2026-04-01',
-    nominal: 600000,
-    keterangan: 'Sewa traktor bajak sawah untuk persiapan Lahan 3',
-    buktiUrl: 'https://images.unsplash.com/photo-1554415707-6e8cfc93fe23?w=400',
-    kategori: 'Sewa Alat'
-  },
-  // Pendapatan Musim 1 (Padi)
-  {
-    id: 'tx-6',
-    tipe: 'pendapatan',
-    tanggal: '2026-05-18',
-    nominal: 28500000,
-    keterangan: 'Penjualan hasil panen padi Lahan Kidul',
-    buktiUrl: 'https://images.unsplash.com/photo-1554415707-6e8cfc93fe23?w=400',
-    komoditas: 'Padi Pandan Wangi',
-    beratPanen: 4500, // 4.5 ton
-    hargaPerKg: 6333,
-    pembeli: 'Koperasi Tani Sleman Makmur'
-  },
-  // Pengeluaran Musim 2 (Jagung)
-  {
-    id: 'tx-7',
-    tipe: 'pengeluaran',
-    tanggal: '2026-05-22',
-    nominal: 1200000,
-    keterangan: 'Pembelian benih jagung hibrida Pionir',
-    buktiUrl: 'https://images.unsplash.com/photo-1554415707-6e8cfc93fe23?w=400',
-    kategori: 'Bibit'
-  },
-  {
-    id: 'tx-8',
-    tipe: 'pengeluaran',
-    tanggal: '2026-06-10',
-    nominal: 1600000,
-    keterangan: 'Pembelian pupuk organik cair dan mulsa',
-    buktiUrl: 'https://images.unsplash.com/photo-1554415707-6e8cfc93fe23?w=400',
-    kategori: 'Pupuk'
-  },
-  {
-    id: 'tx-9',
-    tipe: 'pengeluaran',
-    tanggal: '2026-06-28',
-    nominal: 800000,
-    keterangan: 'Pembelian solar mesin pompa air irigasi',
-    buktiUrl: 'https://images.unsplash.com/photo-1554415707-6e8cfc93fe23?w=400',
-    kategori: 'BBM'
-  },
-  {
-    id: 'tx-10',
-    tipe: 'pengeluaran',
-    tanggal: '2026-07-02',
-    nominal: 450000,
-    keterangan: 'Tagihan listrik pompa sumur bor Lahan Kidul',
-    buktiUrl: 'https://images.unsplash.com/photo-1554415707-6e8cfc93fe23?w=400',
-    kategori: 'Listrik'
-  }
-];
+const DUMMY_TRANSAKSI: Transaksi[] = [];
 
-const DUMMY_JADWAL: JadwalKalender[] = [
-  {
-    id: 'cal-1',
-    tipe: 'Tanam',
-    tanggal: '2026-05-20',
-    judul: 'Penanaman Jagung Hibrida',
-    deskripsi: 'Penanaman benih jagung serentak di Lahan Lor.',
-    status: 'Selesai'
-  },
-  {
-    id: 'cal-2',
-    tipe: 'Pemupukan',
-    tanggal: '2026-06-15',
-    judul: 'Pemupukan Fase Vegetatif Jagung',
-    deskripsi: 'Aplikasi pupuk Urea dan NPK pada tanaman jagung umur 25 HST.',
-    status: 'Selesai'
-  },
-  {
-    id: 'cal-3',
-    tipe: 'Penyemprotan',
-    tanggal: '2026-07-10',
-    judul: 'Penyemprotan Pestisida Jagung',
-    deskripsi: 'Pencegahan ulat grayak menggunakan pestisida hayati.',
-    status: 'Mendatang'
-  },
-  {
-    id: 'cal-4',
-    tipe: 'Tanam',
-    tanggal: '2026-06-25',
-    judul: 'Penyemaian Semangka Merah',
-    deskripsi: 'Penyemaian biji semangka merah di Lahan Kulon.',
-    status: 'Selesai'
-  },
-  {
-    id: 'cal-5',
-    tipe: 'Panen',
-    tanggal: '2026-09-10',
-    judul: 'Estimasi Panen Raya Jagung',
-    deskripsi: 'Pemanenan jagung hibrida kering pipil di Lahan Lor.',
-    status: 'Mendatang'
-  }
-];
+const DUMMY_JADWAL: JadwalKalender[] = [];
 
 // Helper to interact with LocalStorage
 const getStorageItem = <T>(key: string, defaultValue: T): T => {
@@ -265,6 +71,16 @@ const setStorageItem = <T>(key: string, value: T): void => {
 
 // Initialize database with dummy data if not present
 const initLocalStorageDB = () => {
+  // Clear previous dummy data once to start from scratch (absolute zero)
+  const RESET_KEY = 'petani_sayuran07_reset_v2';
+  if (!localStorage.getItem(RESET_KEY)) {
+    localStorage.removeItem('agri_lahan');
+    localStorage.removeItem('agri_musim_tanam');
+    localStorage.removeItem('agri_transaksi');
+    localStorage.removeItem('agri_jadwal');
+    localStorage.setItem(RESET_KEY, 'true');
+  }
+
   if (!localStorage.getItem('agri_users')) setStorageItem('agri_users', DUMMY_USERS);
   if (!localStorage.getItem('agri_lahan')) setStorageItem('agri_lahan', DUMMY_LAHAN);
   if (!localStorage.getItem('agri_musim_tanam')) setStorageItem('agri_musim_tanam', DUMMY_MUSIM_TANAM);
